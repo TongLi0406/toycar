@@ -1,0 +1,9 @@
+# internal assistant memory / local caches
+.workbuddy/
+**/__pycache__/
+*.pyc
+*.blend1
+*.FCStd1
+*.tmp
+*.log
+!kicad/freerouting.log

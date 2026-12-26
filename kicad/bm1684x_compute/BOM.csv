@@ -1,0 +1,25 @@
+﻿分区,位号,值/型号,封装,数量,手焊注意点/备注
+核心板焊接件,U_SOC,BM1684X 主控 SoC (SOPHGO),BGA (封装尺寸/球数/球距未公开，待官方 datasheet/NDA),1,官方公开资料仅给 12nm/功能/功耗；封装外形与 ball map 须向算能索取 datasheet+HDG+参考原理图，禁止按本表或概念图布线
+核心板焊接件,"U_LPDDR1,U_LPDDR2",LPDDR4X 8GB x32 (64Gb) MT53E2G32D4DE-046 WT:C,200-ball TFBGA 10.0x14.5x1.14mm,2,两颗并联组成 16GB 64-bit (每颗 2 通道x16bit -> 2 通道x32bit)；VDD1 1.8V/VDD2 1.1V/VDDQ 0.6V，4266Mb/s，-25~+85C；通道/CS/RANK 映射待官方 HDG；如需 -40~+95C 选 IT:C
+核心板焊接件,U_EMMC,eMMC 5.1 64GB MTFC64GAZAQHD-AAT,FBGA-153 11.5x13.0x0.9mm,1,eMMC 5.1，-40~+105C，VCC 2.7-3.6V，VCCQ 1.7-1.95V，8-bit HS400；放核心板背面中央（避开 J_CORE 投影区），背面净空 6.3mm
+核心板焊接件,U_NOR,SPI NOR Flash 16MB W25Q128JVSIQ,SOIC-8 208mil,1,3V 128Mbit Quad SPI；启动/BootROM 恢复；放背面，高度约 1.75mm < 背面净空 6mm
+核心板焊接件,U_PWR_MCU,STM32G030F6P6 (电源时序/监控 MCU),TSSOP-20 6.5x4.4mm,1,3.3V 供电；控制各路 Buck EN/PG 与上电/掉电时序（参考 Firefly 核心板亦用 STM32 MCU 管理 PMIC）；SWD 测试点；固件待官方时序
+核心板焊接件,U7,TPS548D22RVFT (0.8V 核心 Buck),LQFN-CLIP 40 7x5x1.5mm,1,12V->0.8V/40A 额定（实际核心电流按官方功耗 ≤12A 降额使用）；VSEL 设 0.8V；最终核心电压/纹波/瞬态按官方 HDG 确认
+核心板焊接件,U8,TPS54824RNVT (1.1V VDD2 Buck),HotRod QFN 18 3.5x3.5mm,1,12V->1.1V/8A；LPDDR4X VDD2；Vout 由反馈电阻设定
+核心板焊接件,U9,TPS54824RNVT (0.6V VDDQ Buck),HotRod QFN 18 3.5x3.5mm,1,12V->0.6V/8A；LPDDR4X VDDQ；0.6V 基准/反馈按 datasheet 设计
+核心板焊接件,U10,TPS62933 (1.8V VDD1 Buck),SOT-583 8-pin,1,12V->1.8V/3A；LPDDR4X VDD1/eMMC VCCQ/1.8V IO
+核心板焊接件,U11,TPS62933 (3.3V IO Buck),SOT-583 8-pin,1,12V->3.3V/3A；3V3_IO 反送载板 ≤0.5A + eMMC VCC/NOR
+核心板焊接件,"L_CORE,L_VDD2,L_VDDQ,L_VDD1,L_VDD3",功率电感 (0.47uH/20A 10x10; 1.0uH/8A 6x6; 0.47uH/10A 6x6; 2.2uH/3A 4x4 x2),SMD 屏蔽 (Coilcraft XAL1010/XAL6060 等级),5,分别对应 U7/U8/U9/U10/U11；具体感值按各 Buck 开关频率与纹波复算
+核心板焊接件,X1,24MHz 无源晶振 (主时钟),3225,1,负载电容按官方参考设计
+核心板焊接件,X2,32.768kHz RTC 晶振,3215,1,可选，按 RTC 需求
+核心板焊接件,C_DEC,去耦电容 0.1uF 0201/0402,0201/0402,40,数量/位置待官方 Layout 指南与叠层冻结
+核心板焊接件,C_BULK_C,大容量陶瓷电容 22uF/10V 0805,0805,10,各路 Buck 输入/输出，待 Layout 指南冻结
+核心板焊接件,C_BULK_C1,220uF/25V 贴片铝电解 Panasonic EEE-FK1E221P (Ø8x10.2mm),SMD 电解 Ø8x10.2,2,"12V 输入储能；105C/2000h；高 10.2mm 必须放正面环外左右带 (x -25..-14.4 / 34.4..45, |y|<17)，不得放入 40.4 压板窗或背面"
+核心板焊接件,R_CORE,配置/上拉/阻尼电阻 0402,0402,12,启动 strap、I2C 上拉等，待原理图冻结
+核心板焊接件,F_CORE,保险丝 5A/32V (核心板 12V 输入),1206/1812,1,核心板载输入保护
+核心板焊接件,TVS_CORE,TVS SMBJ15A (12V 输入),SMB,1,输入浪涌保护
+核心板焊接件,D_CORE,防反接 MOSFET P-MOS -30V/8A,SO-8,1,或使用理想二极管控制器（待定）
+核心板焊接件,J_CORE1,Samtec TFM-130-02-L-D (公座 2x30 1.27mm SMT),2x30 1.27mm SMT,1,"核心板侧（背面 SMT）; 与载板 SFM-130-02-L-D-A 配对, 配对板间距 6.30mm = 6.3mm core_standoff; 3.2A/pin; J_CORE1 local (21.95,0) 即世界 (31.95,0), 焊盘需避开核心板背面器件; 通用 2x30 1.27mm SMT 焊盘 +-1.95/2.4x0.74, 投板前按 Samtec 图纸复核"
+核心板焊接件,J_FAN_CORE,40mm 5V 风扇接口 4P (5V/GND/TACH/PWM),JST-PH 4P 1.25/2.0mm,1,核心板本地 5V 风扇供电；与载板 J_FAN (5V_AUX) 二选一接 40×40×10 5V 风扇，禁止 12V
+核心板焊接件,H1-H4,"M3 安装孔 (NPTH, 70x50mm 内缩 ±31/±21)",M3 NPTH 3.2mm,4,散热器/铜柱固定；不贴装
+核心板焊接件,TP_CORE,测试点 (关键电源轨/调试串口),1.0mm,10,不贴装

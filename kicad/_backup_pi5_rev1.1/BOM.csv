@@ -1,0 +1,71 @@
+﻿位号,值/型号,封装,数量,DNP(不焊),手焊注意点
+C_3V3,4.7uF/10V,Capacitor_SMD:C_0805_2012Metric,1,,手焊: 0805 常规
+"C_3V3B,C_EXP1,C_I2C,C_PI2,C_SB2,C_VCC,C_VM3",0.1uF,Capacitor_SMD:C_0805_2012Metric,7,,手焊: 0805 常规
+C_BAT1,470uF/25V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,1,,"手焊: 电解电容注意极性/高度(12mm, 不在Pi下方); 25V 以配合 TVS 钳位"
+"C_BOOT1,C_BOOT2",0.1uF 16V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+"C_BULK1,C_BULK2,C_VM1",470uF/16V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,3,,"手焊: 电解电容注意极性/高度(12mm, 不在Pi下方)"
+"C_COMP1,C_COMP2",4.7nF,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规 补偿零点
+"C_HF1,C_HF2",47pF,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+"C_IN1,C_IN2",10uF/25V,Capacitor_SMD:C_1206_3216Metric,2,,手焊: 1206 常规
+"C_IN1B,C_IN2B",0.1uF/25V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+C_MOT,0.1uF/50V,Capacitor_SMD:C_0805_2012Metric,1,,手焊: 0805 常规 跨接电机端
+"C_MOT1,C_MOT2",1nF/50V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+"C_OUT1A,C_OUT1B,C_OUT2A,C_OUT2B",47uF/10V,Capacitor_SMD:C_1210_3225Metric,4,,手焊: 1210 常规
+"C_OUT1C,C_OUT2C",10uF/10V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+"C_OUT1D,C_OUT2D",0.1uF/16V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+"C_PI1,C_SB1",10uF/16V,Capacitor_SMD:C_1206_3216Metric,2,,手焊: 1206 常规
+"C_UART,C_VCC2",1uF,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+C_VM2,10uF/25V,Capacitor_SMD:C_1210_3225Metric,1,,手焊: 1210 常规
+"D1,D2",SS54 40V/5A,Diode_SMD:D_SMC,2,,"手焊: SMC; 1脚=阴极(色带)接 SW; 手焊: SMC; 1脚=阴极接 SW (与D1同型 SS54, 电流余量)"
+D_Z1,BZT52C10 10V,Diode_SMD:D_SOD-123,1,,手焊: SOD-123; Vgs 钳位 10V
+F1,7.5A/32V 贴片保险丝 2920,Fuse:Fuse_2920_7451Metric_Pad2.10x5.45mm_HandSolder,1,,手焊: 2920 大焊盘，烙铁 350C 补锡
+J_BAT,XT60 2S 7.4V 电池输入,Connector_AMASS:AMASS_XT60-F_1x02_P7.20mm_Vertical,1,,手焊: 大焊盘，先固定一脚再补焊; 注意 + / - 丝印; 采购: XT60-F 立式母座 (AMASS XT60-F 或等效) + 配套 XT60 公头线束
+J_ESTOP,"急停 XT30 母座 (≥15A, 默认短接插头)",Connector_AMASS:AMASS_XT30U-F_1x02_P5.0mm_Vertical,1,,"手焊: XT30 大焊盘(3.8/4.0mm, 30A级)，先固定一脚再补焊; 注意极性丝印; 1=VBAT 2=VM; 默认插短接插头(常闭), 拔插头即断电; 额定 ≥6A; 采购: XT30U-F 立式母座 + XT30 公头短接插头"
+J_EXP1,扩展1 / 测距2 I2C (3V3/GND/SDA/SCL),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向"
+J_EXP2,扩展2 / 测距2 UART (5V/GND/GPIO17/GPIO27),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向"
+J_I2C,MPU6050 I2C (3V3/GND/SDA/SCL),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向 1脚=3V3"
+J_MOTOR,N20 单电机 2P (TB6612 通道A: AO1/AO2),Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1,,"手焊: 2.54mm 排针/排母，注意 1 脚标记; 1=AO1(MOT_A) 2=AO2(MOT_B); 网名 MOT_B 实为通道A的 AO2, 非通道B"
+J_PI,Pi 5 40-pin 排母 (2x20 2.54),Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical,1,,手焊: 2x20 排母; 1脚在左上(靠近Pi SD卡侧)
+J_PWR_SW,"电源开关 XT30 母座 (≥15A, 外接面板开关/短接插头)",Connector_AMASS:AMASS_XT30U-F_1x02_P5.0mm_Vertical,1,,"手焊: XT30 大焊盘(3.8/4.0mm, 30A级)，先固定一脚再补焊; 注意极性丝印; 1=保险丝侧 2=防反接侧; 外接开关接 XT30 公头线束，无开关时插短接插头; 采购: XT30U-F 立式母座 (AMASS XT30U-F 或等效)"
+J_SERVO1,舵机1 转向 SG90/MG90S (PWM=GPIO18),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1,,手焊: 2.54mm 排针/排母，注意 1 脚标记; 1=GND(棕) 2=5V(红) 3=PWM(橙)
+J_SERVO2,舵机2 云台 (PWM=GPIO19),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1,,手焊: 2.54mm 排针/排母，注意 1 脚标记; 1=GND(棕) 2=5V(红) 3=PWM(橙)
+J_UART,TF-Luna 测距 UART (5V/GND/TX/RX),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向; 3=Pi TX->传感器RX, 4=Pi RX<-传感器TX"
+L1,6.8uH/8A,Inductor_SMD:L_10.4x10.4_H4.8,1,,手焊: 10x10 屏蔽电感
+L2,10uH/5A,Inductor_SMD:L_7.3x7.3_H4.5,1,,手焊: 7.3x7.3 屏蔽电感
+"Q1,Q2",IRF7404 P沟道 -20V (防反接),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,2,,手焊: 先拖焊/加助焊剂，再清洗; 与Q2并联 Rds~24mOhm; 手焊: 先拖焊/加助焊剂，再清洗; 与Q1并联 Rds~24mOhm
+"R_AIN1,R_AIN2,R_PWMA,R_RX,R_STBY,R_TX",100R,Resistor_SMD:R_0805_2012Metric,6,,手焊: 0805 常规; 手焊: 0805 常规 串联保护
+"R_COMP1,R_COMP2",18.7k,Resistor_SMD:R_0805_2012Metric,2,,"手焊: 0805 常规 补偿: fc≈25kHz, fz≈1.8kHz"
+"R_EN1A,R_EN2A",43.2k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 UVLO 上分压: 6.46V开/6.31V关
+"R_EN1B,R_EN2B",9.76k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 UVLO 下分压
+"R_FB1A,R_FB2A",53.6k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 Vout=0.8*(1+5.36)=5.088V
+"R_FB1B,R_FB2B",10k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规
+"R_G1,R_STBY_PD",100k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规; 手焊: 0805 常规 默认下拉
+"R_GP17,R_GP27",1k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 GPIO 串联保护
+"R_I2C1,R_I2C2",4.7k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规
+"R_RT1,R_RT2",196k,Resistor_SMD:R_0805_2012Metric,2,,"手焊: 0805 常规 (fsw≈495kHz, 数据手册 f=92417*RT^-0.991)"
+"R_S1,R_S2",220R,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 3.3V 串联
+TP_3V3,TP_3V3,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_5V,TP_5V,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_5VS,TP_5V_SERVO,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_GND1,TP_GND,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_PWMA,TP_MOT_PWMA,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_RX,TP_RX,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_SCL,TP_SCL,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_SDA,TP_SDA,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_TX,TP_TX,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_VBAT,TP_VBAT,TestPoint:TestPoint_Pad_D1.5mm,1,,
+TP_VM,TP_VM,TestPoint:TestPoint_Pad_D1.5mm,1,,
+"TVS1,TVS2",SMBJ9.0A,Diode_SMD:D_SMB,2,,"手焊: SMB; 1脚=阴极(色带)接 VBAT; VWM=9.0V>8.4V满电, 钳位<15.4V<PMOS Vds 20V; 手焊: SMB; 1脚=阴极接 VM; 与 TVS1 同型, 钳位低于 15V"
+"TVS_5V1,TVS_5V2",SMBJ6.0A,Diode_SMD:D_SMB,2,,"手焊: SMB; 1脚=阴极接 5V_PI; 采购: SMBJ6.0A (VWM 6.0V > 5.088V 正常不导通, 钳位保护后级); 手焊: SMB; 1脚=阴极接 5V_SERVO; 采购: SMBJ6.0A (VWM 6.0V > 5.088V 正常不导通)"
+"TVS_M1,TVS_M2",SMAJ12A,Diode_SMD:D_SMA,2,,手焊: SMA; 1脚=阴极
+U1,TPS54560BDDA 5V/5A,Package_SO:Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias,1,,手焊: HSOP-8 带散热焊盘; 底部过孔+热风回流/加锡
+U2,TPS54360DDA 5V/3.5A,Package_SO:TI_SO-PowerPAD-8_ThermalVias,1,,手焊: SO-PowerPAD-8; 底部散热焊盘
+U3,TB6612FNG (A通道单N20; B通道禁用),Package_SO:SSOP-24_5.3x8.2mm_P0.65mm,1,,"手焊: SSOP-24 0.65mm; 拖焊+助焊剂; AO1=pin1/2(MOT_A), AO2=pin5/6(MOT_B) 为A通道输出; B通道输入 pin15/16/17(PWMB/BIN2/BIN1)接地禁用, BO1/BO2(pin7/8/11/12)悬空"
+【不采购 / DNP 预留件 — 以下 4 项仅预留焊盘，勿购买、不贴】,,,,,
+J_CSI0_A,22P FPC 至Pi CSI0 (预留),Connector_FFC-FPC:Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal,1,DNP-不采购,手焊: 0.5mm FPC 拖焊; 默认不贴(DNP)
+J_CSI0_B,22P FPC 至摄像头 CSI0 (预留),Connector_FFC-FPC:Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal,1,DNP-不采购,手焊: 0.5mm FPC 拖焊; 默认不贴(DNP)
+J_CSI1_A,22P FPC 至Pi CSI1 (预留),Connector_FFC-FPC:Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal,1,DNP-不采购,手焊: 0.5mm FPC 拖焊; 默认不贴(DNP)
+J_CSI1_B,22P FPC 至摄像头 CSI1 (预留),Connector_FFC-FPC:Hirose_FH12-22S-0.5SH_1x22-1MP_P0.50mm_Horizontal,1,DNP-不采购,手焊: 0.5mm FPC 拖焊; 默认不贴(DNP)
+【外购模块 — 非载板焊接件（不参与 PCB 贴装）】,,,,,
+EXT_CAM_RGBD,"Orbbec Astra Mini S RGB-D 相机模组 (3D 结构光, USB2.0, 84.9×20.0×19.6mm, 0.4-2.0m, 640×480@30fps, <2.4W/峰值<500mA, DF13-5P)",外购模组,1,,外购: 替代原单目 USB 相机装云台（2026-12-25 拍板）；经 6 线滑环 4 线 VBUS/GND/D+/D- 接 Pi5 USB-A；CSI 座仍 DNP；新相机支架已重做（freecad/stl/camera_bracket.stl + gcode/camera_bracket.gcode，见 print_notes.md「RGB-D 相机替换」）
+EXT_CAM_USB,"USB2.0 屏蔽双绞 4 芯线 (VBUS/GND/D+/D-, ≥28AWG)",线材,1,,采购: 细径屏蔽线 约 35cm（相机→顶桥→滑环转子→定子→立杆→电舱→Pi5 USB-A）；D+/D- 双绞；相机侧并 100uF

@@ -1,0 +1,143 @@
+﻿分区,位号,值/型号,封装,数量,DNP(不焊),手焊注意点/备注
+核心板焊接件,U_SOC,BM1684X 主控 SoC (BGA),BGA (待官方 datasheet 冻结),1,,引脚/焊球/封装尺寸待官方 datasheet 冻结，禁止按本表布线
+核心板焊接件,U_LPDDR1-4,LPDDR4X 16GB = 4x4GB x16 (32Gb),BGA (待官方 datasheet 冻结),4,,4 颗 x16 组成 64-bit 通道规划；型号/速率/引脚待官方硬件设计指南冻结
+核心板焊接件,U_EMMC,eMMC 5.1 64GB,FBGA-153,1,,8-bit HS400 规划；型号待选 (兼容 1.8V/3.3V IO)
+核心板焊接件,U_NOR,SPI NOR Flash 16MB (3.3V),SOIC-8 / WSON-8,1,,启动镜像/BootROM 用；型号待选
+核心板焊接件,U_PMIC,核心电源 PMIC (BM1684X 配套方案),QFN (待官方 datasheet 冻结),1,,电压域/时序/型号待官方资料冻结
+核心板焊接件,U_BUCK,多路同步 Buck (0.85V/1.1V/0.6V 等核心/内存/IO 轨),QFN (待官方电源方案冻结),6,,路数/输出电流/型号待官方 datasheet 冻结
+核心板焊接件,L_BUCK,功率电感 0.47-1.0uH/5A (各路 Buck 配套),SMD 屏蔽 (待电源方案冻结),6,,按最终 Buck 路数与开关频率选型
+核心板焊接件,X1,24MHz 无源晶振 (主时钟),3225,1,,负载电容按官方参考设计
+核心板焊接件,X2,32.768kHz RTC 晶振,3215,1,,可选，按 RTC 需求
+核心板焊接件,C_DEC,去耦电容 0.1uF 0201/0402,0201/0402,40,,数量/位置待官方 Layout 指南与叠层冻结
+核心板焊接件,C_BULK_C,大容量陶瓷电容 22uF/10V 0805,0805,10,,各路 Buck 输入/输出，待 Layout 指南冻结
+核心板焊接件,C_BULK_C1,输入电解/钽电容 220uF/25V,SMD 电解 8x10,2,,12V 输入储能
+核心板焊接件,R_CORE,配置/上拉/阻尼电阻 0402,0402,12,,启动 strap、I2C 上拉等，待原理图冻结
+核心板焊接件,F_CORE,保险丝 5A/32V (核心板 12V 输入),1206/1812,1,,核心板载输入保护
+核心板焊接件,TVS_CORE,TVS SMBJ15A (12V 输入),SMB,1,,输入浪涌保护
+核心板焊接件,D_CORE,防反接 MOSFET P-MOS -30V/8A,SO-8,1,,或使用理想二极管控制器（待定）
+核心板焊接件,J_CORE1,Samtec TFM-130-02-L-D (公座 2x30 1.27mm SMT),2x30 1.27mm SMT,1,,"核心板侧（背面 SMT）; 与载板 SFM-130-02-L-D-A 配对, 板间距 6.30mm = 6.3mm core_standoff; 3.2A/pin; 焊盘为通用 2x30 1.27mm SMT (pads +-1.95, 2.4x0.74), 投板前按 Samtec 图纸复核"
+核心板焊接件,J_FAN_CORE,40mm 5V 风扇接口 4P (5V/GND/TACH/PWM),JST-PH 4P 1.25/2.0mm,1,,核心板本地 5V 风扇供电
+核心板焊接件,H1-H4,"M3 安装孔 (NPTH, 70x50mm 内缩 ±31/±21)",M3 NPTH 3.2mm,4,,散热器/铜柱固定；不贴装
+核心板焊接件,TP_CORE,测试点 (关键电源轨/调试串口),1.0mm,10,,不贴装
+载板焊接件,J_BAT,XT60 3S 11.1V 电池输入 (9.9-12.6V),Connector_AMASS:AMASS_XT60-F_1x02_P7.20mm_Vertical,1,,手焊: XT60 大焊盘; 注意 +/- 丝印
+载板焊接件,J_PWR_SW,"电源开关 XT30 母座 (>=15A, 短接插头)",Connector_AMASS:AMASS_XT30U-F_1x02_P5.0mm_Vertical,1,,手焊: XT30 大焊盘; 注意极性丝印
+载板焊接件,F1,10A/32V 贴片保险丝 2920,Fuse:Fuse_2920_7451Metric_Pad2.10x5.45mm_HandSolder,1,,手焊: 2920 大焊盘 350C 补锡
+载板焊接件,Q1,AO4407A P沟道 -30V (防反接),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,,手焊: 拖焊+助焊剂; 与Q2并联
+载板焊接件,Q2,AO4407A P沟道 -30V (防反接),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,,手焊: 拖焊+助焊剂; 与Q1并联
+载板焊接件,R_G1,100k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规
+载板焊接件,D_Z1,BZT52C10 10V,Diode_SMD:D_SOD-123,1,,SOD-123; Vgs 钳位 10V
+载板焊接件,TVS1,SMBJ15A,Diode_SMD:D_SMB,1,,"SMB; VWM 15V > 12.6V, 配合 AO4407A 30V"
+载板焊接件,"C_BAT1,C_VM1",470uF/35V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,2,,手焊: 电解注意极性/高度; 35V
+载板焊接件,TP_VBAT,TP_VBAT,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,U1,TPS54560BDDA 5V/5A,Package_SO:Texas_R-PDSO-G8_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias,1,,HSOP-8 带散热焊盘
+载板焊接件,"R_EN1A,R_EN2A",100k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 3S UVLO 上分压
+载板焊接件,R_EN1B,14.0k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 3S UVLO 下分压 (~9.9V)
+载板焊接件,"R_RT1,R_RT2",196k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 fsw~495kHz
+载板焊接件,"C_BOOT1,C_BOOT2",0.1uF 16V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+载板焊接件,"C_IN1,C_IN2",10uF/50V,Capacitor_SMD:C_1206_3216Metric,2,,手焊: 1206 常规 50V
+载板焊接件,"C_IN1B,C_IN2B,C_VM3",0.1uF/50V,Capacitor_SMD:C_0805_2012Metric,3,,手焊: 0805 常规 50V
+载板焊接件,D1,SS54 40V/5A,Diode_SMD:D_SMC,1,,SMC; 1脚=阴极接 SW1
+载板焊接件,L1,6.8uH/8A,Inductor_SMD:L_10.4x10.4_H4.8,1,,10x10 屏蔽电感
+载板焊接件,"C_OUT1A,C_OUT1B,C_OUT2A,C_OUT2B,C_CAM1",47uF/10V,Capacitor_SMD:C_1210_3225Metric,5,,手焊: 1210 常规
+载板焊接件,"C_OUT1C,C_OUT2C",10uF/10V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+载板焊接件,"C_OUT1D,C_OUT2D,C_AUX4",0.1uF/16V,Capacitor_SMD:C_0805_2012Metric,3,,手焊: 0805 常规
+载板焊接件,"R_FB1A,R_FB2A",53.6k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规 Vout=5.088V
+载板焊接件,"R_FB1B,R_FB2B,R_FB_BB2,R_INP,R_INN,R_FAN_PU",10k,Resistor_SMD:R_0805_2012Metric,6,,手焊: 0805 常规
+载板焊接件,"R_COMP1,R_COMP2",18.7k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规
+载板焊接件,"C_COMP1,C_COMP2",4.7nF,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+载板焊接件,"C_HF1,C_HF2,C_FB_BB",47pF,Capacitor_SMD:C_0805_2012Metric,3,,手焊: 0805 常规
+载板焊接件,"C_AUX1,C_AUX3,C_SB1",10uF/16V,Capacitor_SMD:C_1206_3216Metric,3,,手焊: 1206 常规
+载板焊接件,"C_AUX2,C_VCC,C_3V3B,C_SB2,C_I2C,C_EXP1,C_SS,C_AVDD2,C_INP,C_INN,C_MIC1,C_MIC2",0.1uF,Capacitor_SMD:C_0805_2012Metric,12,,手焊: 0805 常规
+载板焊接件,TVS_5V1,SMBJ6.0A,Diode_SMD:D_SMB,1,,SMB; 阴极接 5V_AUX
+载板焊接件,"C_BULK1,C_BULK2",470uF/16V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,2,,手焊: 电解注意极性/高度
+载板焊接件,TP_5V,TP_5V_AUX,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,U2,TPS54360DDA 5V/3.5A,Package_SO:TI_SO-PowerPAD-8_ThermalVias,1,,SO-PowerPAD-8
+载板焊接件,R_EN2B,14.0k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 3S UVLO 下分压
+载板焊接件,D2,SS54 40V/5A,Diode_SMD:D_SMC,1,,SMC; 1脚=阴极接 SW2
+载板焊接件,L2,10uH/5A,Inductor_SMD:L_7.3x7.3_H4.5,1,,7.3x7.3 屏蔽电感
+载板焊接件,TVS_5V2,SMBJ6.0A,Diode_SMD:D_SMB,1,,SMB; 阴极接 5V_SERVO
+载板焊接件,TP_5VS,TP_5V_SERVO,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,J_ESTOP,急停 XT30 母座 (只切 VM 电机动力),Connector_AMASS:AMASS_XT30U-F_1x02_P5.0mm_Vertical,1,,手焊: XT30 大焊盘; 注意极性丝印; 1=VBAT 2=VM 默认短接
+载板焊接件,TVS2,SMBJ13A,Diode_SMD:D_SMB,1,,SMB; 阴极接 VM
+载板焊接件,U3,TB6612FNG (A通道单12V N20; B禁用),Package_SO:SSOP-24_5.3x8.2mm_P0.65mm,1,,"SSOP-24 0.65mm; B通道禁用; 风险: VM 绝对最大 15V vs 3S 满电 12.6V 余量仅 2.4V, 建议二版换 VM>=20V 驱动或加钳位/软启动 (见 design_notes 风险4)"
+载板焊接件,"R_AIN1,R_AIN2,R_PWMA,R_STBY,R_TX,R_RX,R_MIC_B,R_FAN_PWM",100R,Resistor_SMD:R_0805_2012Metric,8,,手焊: 0805 常规
+载板焊接件,R_STBY_PD,100k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 默认下拉
+载板焊接件,"C_VCC2,C_UART,C_VCC_BB,C_BIAS_BB,C_VREF1,C_VREF2,C_VMID,C_PVDD,C_DVDD,C_AVDD1,C_BYP,C_MIC_B",1uF,Capacitor_SMD:C_0805_2012Metric,12,,手焊: 0805 常规
+载板焊接件,C_VM2,10uF/50V,Capacitor_SMD:C_1210_3225Metric,1,,手焊: 1210 常规 50V
+载板焊接件,J_MOTOR,N20 12V 单电机 2P (TB6612 通道A: AO1/AO2),Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1,,"手焊: 2.54mm 排针/母, 注意 1 脚; 1=AO1 2=AO2"
+载板焊接件,"C_MOT,C_12V2,C_BB_IN3,C_BB_OUT4",0.1uF/50V,Capacitor_SMD:C_0805_2012Metric,4,,手焊: 0805 常规
+载板焊接件,"C_MOT1,C_MOT2,C_SPK1,C_SPK2",1nF/50V,Capacitor_SMD:C_0805_2012Metric,4,,手焊: 0805 常规
+载板焊接件,TVS_M1,SMAJ15A,Diode_SMD:D_SMA,1,,SMA; 阴极接 MOT_A
+载板焊接件,TVS_M2,SMAJ15A,Diode_SMD:D_SMA,1,,SMA; 阴极接 MOT_B
+载板焊接件,TP_VM,TP_VM,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,J_CORE,"Samtec SFM-130-02-L-D-A (母座 2x30 1.27mm SMT, 带定位柱) / BM1684X 核心板 J_CORE","Connector_PinHeader_1.27mm:PinHeader_2x30_P1.27mm_Vertical_SMD (通用 SMT 焊盘 +-1.95, 2.4x0.74; 适配 SFM-02, 投板前按 Samtec 图纸复核)",1,,"与核心板 TFM-130-02-L-D 配对, 配对板间距 6.30mm = 6.3mm 铜柱 (core_standoff); 载板 6 层 1.6mm 外层 2oz; 3.2A/pin (6 pin power 5A@20C); -55~+125C; 10,000 cycles; J_CORE local (21.95,0)=world (31.95,0), 焊盘 x 18.80..25.10 / y +-18.79 全在核心板投影内; 1脚 local (19.55,18.415); 12V 6pin, 5V_AUX 6pin, 3V3_IO 4pin 反送载板; freerouting 6 层全布通 0 unconnected"
+载板焊接件,"C_12V1,C_BB_OUT3,C_FAN1",10uF/25V,Capacitor_SMD:C_1206_3216Metric,3,,手焊: 1206 常规
+载板焊接件,C_3V3,4.7uF/10V,Capacitor_SMD:C_0805_2012Metric,1,,手焊: 0805 常规
+载板焊接件,TP_3V3,TP_3V3_IO,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,TP_GND1,TP_GND,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,J_SERVO1,舵机1 转向 SG90/MG90S (PWM=SERVO1_PWM),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1,,"手焊: 2.54mm 排针/母, 注意 1 脚; 1=GND 2=5V 3=PWM"
+载板焊接件,J_SERVO2,舵机2 云台 SG90/MG90S (PWM=SERVO2_PWM),Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,1,,"手焊: 2.54mm 排针/母, 注意 1 脚; 1=GND 2=5V 3=PWM"
+载板焊接件,"R_S1,R_S2",220R,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规
+载板焊接件,J_I2C,MPU6050 I2C (3V3_IO/GND/SDA/SCL),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向 1脚=3V3_IO"
+载板焊接件,"R_I2C1,R_I2C2,R_I2C3,R_I2C4",4.7k,Resistor_SMD:R_0805_2012Metric,4,,手焊: 0805 常规
+载板焊接件,TP_SDA,TP_I2C0_SDA,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,TP_SCL,TP_I2C0_SCL,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,J_UART,TF-Luna 测距 UART (5V_AUX/GND/TX/RX),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向; 1=5V 2=GND 3=TX 4=RX"
+载板焊接件,TP_TX,TP_UART_TX,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,TP_RX,TP_UART_RX,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,TP_DBG_TX,TP_DBG_TX,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,J_EXP1,扩展1 / 测距2 I2C (3V3_IO/GND/SDA/SCL),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向"
+载板焊接件,J_EXP2,扩展2 / 测距2 UART (5V_AUX/GND/GPIO17/GPIO27),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向"
+载板焊接件,"R_GP17,R_GP27",1k,Resistor_SMD:R_0805_2012Metric,2,,手焊: 0805 常规
+载板焊接件,TP_PWMA,TP_MOT_PWMA,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,U4,LM5176PWP 4-switch buck-boost 12V/5A,Package_SO:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP3.4x9.5mm_ThermalVias,1,,"HTSSOP-28 0.65mm + EP; 外围参数为参考值, 打样前按 TI LM5176 datasheet 核对"
+载板焊接件,Q_BB1,AO4406A N-MOS 30V (buck HS),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,,手焊: 拖焊+助焊剂
+载板焊接件,Q_BB2,AO4406A N-MOS 30V (buck LS),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,,手焊: 拖焊+助焊剂
+载板焊接件,Q_BB3,AO4406A N-MOS 30V (boost LS),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,,手焊: 拖焊+助焊剂
+载板焊接件,Q_BB4,AO4406A N-MOS 30V (boost HS),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,,手焊: 拖焊+助焊剂
+载板焊接件,L_BB,10uH/8A 屏蔽电感 10.4x10.4,Inductor_SMD:L_10.4x10.4_H4.8,1,,10x10 屏蔽电感; 饱和电流 >=8A
+载板焊接件,"C_BOOT_BB1,C_BOOT_BB2",0.1uF 25V,Capacitor_SMD:C_0805_2012Metric,2,,手焊: 0805 常规
+载板焊接件,"C_BB_IN1,C_BB_IN2",10uF/50V,Capacitor_SMD:C_1206_3216Metric,2,,手焊: 1206 常规
+载板焊接件,"C_BB_OUT1,C_BB_OUT2",47uF/25V,Capacitor_SMD:C_1210_3225Metric,2,,手焊: 1210 常规
+载板焊接件,R_CS_BB,5mOhm 2W 2512 (CS),Resistor_SMD:R_2512_6332Metric,1,,1% 采样电阻; 值待核对
+载板焊接件,R_ISNS,10mOhm 2W 2512 (ISNS),Resistor_SMD:R_2512_6332Metric,1,,输出限流采样 50mV/10mOhm=5A
+载板焊接件,R_UV1,100k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 参考值待核对
+载板焊接件,R_UV2,15.4k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 参考值待核对
+载板焊接件,R_RT_BB,100k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 频率待核对
+载板焊接件,R_MODE_BB,93.1k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 CCM+hiccup
+载板焊接件,C_SLOPE,100pF,Capacitor_SMD:C_0805_2012Metric,1,,手焊: 0805 常规 参考值待核对
+载板焊接件,R_COMP_BB,20k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 参考值待核对
+载板焊接件,C_COMP_BB,10nF,Capacitor_SMD:C_0805_2012Metric,1,,手焊: 0805 常规 参考值待核对
+载板焊接件,"C_HF_BB,C_MIC3,C_MIC4",100pF,Capacitor_SMD:C_0805_2012Metric,3,,手焊: 0805 常规
+载板焊接件,R_FB_BB1,140k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 LM5176 VREF=0.80V: 0.8*(1+140/10)=12.0V
+载板焊接件,TP_12V,TP_12V_IN,TestPoint:TestPoint_Pad_D1.5mm,1,,
+载板焊接件,U5,ES8311 I2S audio codec (QFN-20),Package_DFN_QFN:QFN-20-1EP_3x3mm_P0.4mm_EP1.65x1.65mm,1,,"QFN-20 0.4mm 需热风; 1脚方向见丝印; 符号/引脚按公开 datasheet, 打样前核对"
+载板焊接件,U6,NS4150A 3W mono Class-D amp (SOP-8),Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,,SOP-8
+载板焊接件,J_MIC,模拟差分 MEMS 麦克风 4P (3V3_IO/GND/MIC_P/MIC_N),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向; 选型: 模拟差分输出 MEMS 麦克风模块 (如 ICS-40180/SPH0645 模拟版类, 3.3V 供电由载板经 R_MIC_B 滤波)"
+载板焊接件,J_SPK,喇叭 2P (3W 4Ohm/8Ohm),Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向; 喇叭 3W 4/8 Ohm"
+载板焊接件,R_AMP_PD,100k,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 默认关断
+载板焊接件,C_AMP1,10uF/16V,Capacitor_SMD:C_1206_3216Metric,1,,手焊: 1206 常规; 兼作功放 5V 去耦
+载板焊接件,J_CAM_USB,Orbbec Astra Mini S USB2.0 4P (5V/GND/D+/D-),Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,1,,"手焊: JST-PH 2.0mm, 注意 1 脚方向; 1=5V_AUX 2=GND 3=D+ 4=D-; 经滑环接相机"
+载板焊接件,U7,USBLC6-2SC6 USB ESD,Package_TO_SOT_SMD:SOT-23-6,1,,SOT-23-6
+载板焊接件,J_FAN,5V 风扇 4P (5V_AUX/GND/TACH/PWM),Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,1,,"手焊: 2.54mm 排针/母, 注意 1 脚; 1=5V_AUX 2=GND 3=TACH 4=PWM (仅 5V 风扇)"
+载板焊接件,R_BAT1,100k 1%,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规 3S 12.6V->0.955V
+载板焊接件,R_BAT2,8.2k 1%,Resistor_SMD:R_0805_2012Metric,1,,手焊: 0805 常规
+载板焊接件,C_BAT_S,100nF,Capacitor_SMD:C_0805_2012Metric,1,,手焊: 0805 常规
+外购模块,BAT_3S,3S 11.1V 锂电 2200-5000mAh 30C + XT60 公头线束,外购,1,,3S (9.9-12.6V)，插 J_BAT XT60；需配套 3S 平衡充电器
+外购模块,MOT_N20,12V N20 减速电机 (后轮驱动),外购,1,,接 J_MOTOR 2P；额定 12V，堵转约 0.3-0.5A
+外购模块,CAM_RGBD,Orbbec Astra Mini S USB RGB-D 相机（保留 EXT_CAM_RGBD）,外购,1,,USB 2.0 接 J_CAM_USB (JST-PH 4P)；<2.4W
+外购模块,MIC_MEMS,模拟差分 MEMS 麦克风模块/带线咪头 (板载 ES8311 采集),外购,1,,接 J_MIC JST-PH 4P：1=MIC_VDD(2.0-2.5V) 2=GND 3=P 4=N；需确认供电/灵敏度
+外购模块,SPK_3W,3W 8ohm 腔体喇叭,外购,1,,接 J_SPK JST-PH 2P，由 NS4150A BTL 驱动
+外购模块,FAN_5V,40x40x10mm 5V 风扇 (核心板 SoC 散热 / 载板 J_FAN),外购,1,,"5V 规格; 接核心板 J_FAN_CORE (5V) 或载板 J_FAN (5V_AUX), 1=5V 2=GND 3=TACH(开集,10k 上拉到 3V3_IO) 4=PWM; 不可接 12V"
+外购模块,HEATSINK,40x40x15mm 铝散热片 (底3+鳍12) + 40x40x1.0 导热垫 (核心板),外购,1,,"配 40x40x10 5V 风扇; 中心 (10,0); M3 孔 ±31/±21 固定 (见 print_notes)"
+外购模块,"SERVO1,SERVO2",SG90/MG90S 舵机 x2 (前轮转向/云台),外购,2,,接 J_SERVO1/2，5V_SERVO 供电，PWM 3.3V
+外购模块,MPU6050,MPU6050 IMU 模块,外购,1,,接 J_I2C (3V3_IO)
+外购模块,RANGER,测距模块 (UART/I2C 扩展),外购,1,,接 J_EXP1/2
+外购模块,PWR_SW,面板电源开关 + XT30 公头线束,外购,1,,接 J_PWR_SW；无开关时用 XT30 短接插头
+外购模块,ESTOP,急停开关 + XT30 公头线束 / 短接插头,外购,1,,接 J_ESTOP，只切 VM 电机功率
+外购模块,CBL_HARNESS,硅胶线 16-18AWG 电池/电机线束,外购,1,,按 10A 级选型
+旧方案淘汰/DNP,J_PI,树莓派 5 40-pin 排母 (2x20 2.54mm),Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical,1,DNP-已删除,rev2.0 不再使用树莓派 5；旧版仅存于 _backup_pi5_rev1.1
+旧方案淘汰/DNP,J_PI_FAN/CSI,Pi 5 风扇 4P / 2x CSI 排线座,-,1,DNP-已删除,CSI 改 USB 相机 J_CAM_USB；核心板自带 J_FAN_CORE
+旧方案淘汰/DNP,BAT_2S,2S 7.4V 锂电 / 2S 充电器,外购,0,DNP-停用,改为 3S 11.1V，入口 F1 10A/32V，TVS SMBJ15A
+旧方案淘汰/DNP,5V_PI 网络,Pi 5 5V 供电轨 (U1 5V/5A 原给 Pi),网络,0,DNP-已删除,U1 保留改名为 5V_AUX，供核心板/相机/音频；3V3_IO 由核心板反送
+旧方案淘汰/DNP,C_BULK12,470uF/25V 12V 输出储能 (载板),Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,1,DNP-本版移除,布局空间不足被移除；12V 输出由 C_BB_OUT1/2 47uF + 核心板侧输入电容承担 (C_FAN1 已改接 5V_AUX)，二版补回

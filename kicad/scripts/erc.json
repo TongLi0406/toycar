@@ -1,0 +1,173 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-26T21:51:54",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/113b1a5f-bf8e-5ad5-b5fb-9de446e3105a",
+            "violations": [
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "标签 'DBG_RX'",
+                            "pos": {
+                                "x": 45.72,
+                                "y": 257.81
+                            },
+                            "uuid": "7601d889-d662-5106-a272-aa7aef1ba233"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "符号 'LM5176PWP' 与来源库 'Regulator_Switching' 中的符号存在差异",
+                    "items": [
+                        {
+                            "description": "符号 U4 [LM5176PWP]",
+                            "pos": {
+                                "x": 48.26,
+                                "y": 392.43
+                            },
+                            "uuid": "f319aa9c-edaa-593e-ad48-d191ee2acc55"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "当前配置不包含符号库 'custom'",
+                    "items": [
+                        {
+                            "description": "符号 U5 [ES8311]",
+                            "pos": {
+                                "x": 50.8,
+                                "y": 501.65
+                            },
+                            "uuid": "ce6ac793-aa9a-569e-8a33-53c151c3f379"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'custom'",
+                    "items": [
+                        {
+                            "description": "符号 Q_BB1 [AO4406A]",
+                            "pos": {
+                                "x": 109.22,
+                                "y": 373.38
+                            },
+                            "uuid": "e1fd6ce8-317e-50ee-a16c-8c5f5a3eb341"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "符号 'USBLC6-2SC6' 与来源库 'Power_Protection' 中的符号存在差异",
+                    "items": [
+                        {
+                            "description": "符号 U7 [USBLC6-2SC6]",
+                            "pos": {
+                                "x": 109.22,
+                                "y": 542.29
+                            },
+                            "uuid": "10e3eff2-26f2-561b-b425-47482a22c498"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "当前配置不包含符号库 'custom'",
+                    "items": [
+                        {
+                            "description": "符号 U6 [NS4150]",
+                            "pos": {
+                                "x": 115.57,
+                                "y": 492.76
+                            },
+                            "uuid": "c9b02e18-510b-5193-ac4f-3d2c043adb52"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'custom'",
+                    "items": [
+                        {
+                            "description": "符号 Q_BB2 [AO4406A]",
+                            "pos": {
+                                "x": 163.83,
+                                "y": 373.38
+                            },
+                            "uuid": "428ef52e-e2c5-5be9-8f25-8fe86cada48a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'custom'",
+                    "items": [
+                        {
+                            "description": "符号 Q_BB3 [AO4406A]",
+                            "pos": {
+                                "x": 218.44,
+                                "y": 373.38
+                            },
+                            "uuid": "175c31ca-3c89-51e1-a62b-860ab7dc2b26"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'custom'",
+                    "items": [
+                        {
+                            "description": "符号 Q_BB4 [AO4406A]",
+                            "pos": {
+                                "x": 273.05,
+                                "y": 373.38
+                            },
+                            "uuid": "be2b9a6c-27db-5065-b21c-e928f54607ea"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                }
+            ]
+        }
+    ],
+    "source": "toycar_carrier.kicad_sch"
+}
